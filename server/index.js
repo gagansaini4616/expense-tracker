@@ -6,7 +6,9 @@ const budgetRoutes = require('./routes/budgets');
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
+app.use(cors({
+  origin: 'https://expense-tracker-2ym6.vercel.app' 
+}));
 app.use(express.json());
 
 app.use('/api/expenses', expenseRoutes);
